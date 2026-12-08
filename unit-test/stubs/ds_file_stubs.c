@@ -1,8 +1,7 @@
 /************************************************************************
- * NASA Docket No. GSC-18,917-1, and identified as “CFS Data Storage
- * (DS) application version 2.6.1”
+ * NASA Docket No. GSC-19,200-1, and identified as "cFS Draco"
  *
- * Copyright (c) 2021 United States Government as represented by the
+ * Copyright (c) 2023 United States Government as represented by the
  * Administrator of the National Aeronautics and Space Administration.
  * All Rights Reserved.
  *
@@ -183,10 +182,13 @@ void DS_FileWriteHeader(int32 FileIndex)
  * Generated stub function for DS_IsPacketFiltered()
  * ----------------------------------------------------
  */
-int32 DS_IsPacketFiltered(CFE_MSG_Message_t *MessagePtr, uint16 FilterType, uint16 Algorithm_N, uint16 Algorithm_X,
-                         uint16 Algorithm_O)
+bool DS_IsPacketFiltered(CFE_MSG_Message_t *MessagePtr,
+                         uint16             FilterType,
+                         uint16             Algorithm_N,
+                         uint16             Algorithm_X,
+                         uint16             Algorithm_O)
 {
-    UT_GenStub_SetupReturnBuffer(DS_IsPacketFiltered, int32);
+    UT_GenStub_SetupReturnBuffer(DS_IsPacketFiltered, bool);
 
     UT_GenStub_AddParam(DS_IsPacketFiltered, CFE_MSG_Message_t *, MessagePtr);
     UT_GenStub_AddParam(DS_IsPacketFiltered, uint16, FilterType);
@@ -196,5 +198,5 @@ int32 DS_IsPacketFiltered(CFE_MSG_Message_t *MessagePtr, uint16 FilterType, uint
 
     UT_GenStub_Execute(DS_IsPacketFiltered, Basic, NULL);
 
-    return UT_GenStub_GetReturnValue(DS_IsPacketFiltered, int32);
+    return UT_GenStub_GetReturnValue(DS_IsPacketFiltered, bool);
 }

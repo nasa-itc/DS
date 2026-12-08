@@ -1,8 +1,7 @@
 /************************************************************************
- * NASA Docket No. GSC-18,917-1, and identified as “CFS Data Storage
- * (DS) application version 2.6.1”
+ * NASA Docket No. GSC-19,200-1, and identified as "cFS Draco"
  *
- * Copyright (c) 2021 United States Government as represented by the
+ * Copyright (c) 2023 United States Government as represented by the
  * Administrator of the National Aeronautics and Space Administration.
  * All Rights Reserved.
  *
@@ -21,8 +20,8 @@
  * @file
  *  The CFS Data Storage (DS) Application event id header file
  */
-#ifndef DS_EVENTS_H
-#define DS_EVENTS_H
+#ifndef DS_EVENTIDS_H
+#define DS_EVENTIDS_H
 
 /**
  * \defgroup cfsdsevents CFS Data Store Event IDs
@@ -39,7 +38,7 @@
  *  This event message is issued if the Data Storage (DS) application successfully
  *  completes its initialization.
  */
-#define DS_INIT_EID 1
+#define DS_INIT_INF_EID 1
 
 /**
  *  \brief DS Initialization Failed Event ID
@@ -242,7 +241,7 @@
  *  these errors so the cause is more likely to result from sending "raw"
  *  ground commands or on-board stored commands.
  */
-#define DS_CMD_CODE_ERR_EID 21
+#define DS_CC_ERR_EID 21
 
 /**
  *  \brief DS Housekeeping Request Invalid Length Event ID
@@ -254,7 +253,7 @@
  *  This event signals the failed execution of a HK request command.
  *  The cause of the failure is an invalid command packet length.
  */
-#define DS_HK_REQUEST_ERR_EID 22
+#define DS_HKREQ_LEN_ERR_EID 22
 
 /**
  *  \brief DS No-op Command Event ID
@@ -267,7 +266,7 @@
  *  command.  The command is used primarily as an indicator that the DS
  *  application can receive commands and generate telemetry.
  */
-#define DS_NOOP_CMD_EID 31
+#define DS_NOOP_INF_EID 31
 
 /**
  *  \brief DS No-op Command Invalid Length Event ID
@@ -284,7 +283,7 @@
 /**
  *  \brief DS Reset Counters Command Event ID
  *
- *  \par Type: DEBUG
+ *  \par Type: INFORMATION
  *
  *  \par Cause:
  *
@@ -292,7 +291,7 @@
  *  counters command.  The command is used primarily to clear counters
  *  that have already been examined.
  */
-#define DS_RESET_CMD_EID 33
+#define DS_RESET_INF_EID 33
 
 /**
  *  \brief DS Reset Counters Command Invalid Length Event ID
@@ -846,7 +845,7 @@
  * \par Cause:
  *
  * This event is issued when the filter table name is not successfully
- * created (via snprintf) in the DS_AppSendHkCmd function.
+ * created (via snprintf) in the DS_SendHkCmd function.
  */
 #define DS_APPHK_FILTER_TBL_PRINT_ERR_EID 70
 
@@ -882,6 +881,19 @@
  *  must have an entry with the indicated message ID.
  */
 #define DS_REMOVE_MID_CMD_ERR_EID 72
+
+/**
+ *  \brief DS Dropped incoming message due to unrecognized MID
+ *
+ *  \par Type: ERROR
+ *
+ *  \par Cause:
+ *
+ *  This event signals that the DS app has received messages which
+ *  are neither DS commands nor configured for storage.  These unrecognized
+ *  messages are dropped and indicate a misconfiguration.
+ */
+#define DS_MID_ERR_EID 73
 
 /**@}*/
 

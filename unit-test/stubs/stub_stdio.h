@@ -1,8 +1,7 @@
 /************************************************************************
- * NASA Docket No. GSC-18,917-1, and identified as “CFS Data Storage
- * (DS) application version 2.6.1”
+ * NASA Docket No. GSC-19,200-1, and identified as "cFS Draco"
  *
- * Copyright (c) 2021 United States Government as represented by the
+ * Copyright (c) 2023 United States Government as represented by the
  * Administrator of the National Aeronautics and Space Administration.
  * All Rights Reserved.
  *
@@ -42,7 +41,7 @@ typedef struct stub_FILE stub_FILE;
 /* ----------------------------------------- */
 
 extern int        stub_fclose(stub_FILE *stream);
-extern char *     stub_fgets(char *s, int n, stub_FILE *stream);
+extern char      *stub_fgets(char *s, int n, stub_FILE *stream);
 extern stub_FILE *stub_fopen(const char *filename, const char *modes);
 extern int        stub_fputs(const char *s, stub_FILE *stream);
 extern int        stub_remove(const char *filename);
