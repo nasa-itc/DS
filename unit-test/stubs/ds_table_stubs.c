@@ -1,8 +1,7 @@
 /************************************************************************
- * NASA Docket No. GSC-18,917-1, and identified as “CFS Data Storage
- * (DS) application version 2.6.1”
+ * NASA Docket No. GSC-19,200-1, and identified as "cFS Draco"
  *
- * Copyright (c) 2021 United States Government as represented by the
+ * Copyright (c) 2023 United States Government as represented by the
  * Administrator of the National Aeronautics and Space Administration.
  * All Rights Reserved.
  *
@@ -64,7 +63,6 @@ CFE_Status_t DS_TableCreateCDS(void)
  */
 void DS_TableCreateHash(void)
 {
-
     UT_GenStub_Execute(DS_TableCreateHash, Basic, NULL);
 }
 
@@ -73,16 +71,16 @@ void DS_TableCreateHash(void)
  * Generated stub function for DS_TableEntryUnused()
  * ----------------------------------------------------
  */
-int32 DS_TableEntryUnused(const void *TableEntry, int32 BufferSize)
+bool DS_TableEntryUnused(const void *TableEntry, int32 BufferSize)
 {
-    UT_GenStub_SetupReturnBuffer(DS_TableEntryUnused, int32);
+    UT_GenStub_SetupReturnBuffer(DS_TableEntryUnused, bool);
 
     UT_GenStub_AddParam(DS_TableEntryUnused, const void *, TableEntry);
     UT_GenStub_AddParam(DS_TableEntryUnused, int32, BufferSize);
 
     UT_GenStub_Execute(DS_TableEntryUnused, Basic, NULL);
 
-    return UT_GenStub_GetReturnValue(DS_TableEntryUnused, int32);
+    return UT_GenStub_GetReturnValue(DS_TableEntryUnused, bool);
 }
 
 /*
@@ -138,7 +136,6 @@ CFE_Status_t DS_TableInit(void)
  */
 void DS_TableManageDestFile(void)
 {
-
     UT_GenStub_Execute(DS_TableManageDestFile, Basic, NULL);
 }
 
@@ -149,7 +146,6 @@ void DS_TableManageDestFile(void)
  */
 void DS_TableManageFilter(void)
 {
-
     UT_GenStub_Execute(DS_TableManageFilter, Basic, NULL);
 }
 
@@ -160,7 +156,6 @@ void DS_TableManageFilter(void)
  */
 void DS_TableSubscribe(void)
 {
-
     UT_GenStub_Execute(DS_TableSubscribe, Basic, NULL);
 }
 
@@ -171,7 +166,6 @@ void DS_TableSubscribe(void)
  */
 void DS_TableUnsubscribe(void)
 {
-
     UT_GenStub_Execute(DS_TableUnsubscribe, Basic, NULL);
 }
 
@@ -182,7 +176,6 @@ void DS_TableUnsubscribe(void)
  */
 void DS_TableUpdateCDS(void)
 {
-
     UT_GenStub_Execute(DS_TableUpdateCDS, Basic, NULL);
 }
 
@@ -191,15 +184,15 @@ void DS_TableUpdateCDS(void)
  * Generated stub function for DS_TableVerifyAge()
  * ----------------------------------------------------
  */
-int32 DS_TableVerifyAge(uint32 MaxFileAge)
+bool DS_TableVerifyAge(uint32 MaxFileAge)
 {
-    UT_GenStub_SetupReturnBuffer(DS_TableVerifyAge, int32);
+    UT_GenStub_SetupReturnBuffer(DS_TableVerifyAge, bool);
 
     UT_GenStub_AddParam(DS_TableVerifyAge, uint32, MaxFileAge);
 
     UT_GenStub_Execute(DS_TableVerifyAge, Basic, NULL);
 
-    return UT_GenStub_GetReturnValue(DS_TableVerifyAge, int32);
+    return UT_GenStub_GetReturnValue(DS_TableVerifyAge, bool);
 }
 
 /*
@@ -207,15 +200,15 @@ int32 DS_TableVerifyAge(uint32 MaxFileAge)
  * Generated stub function for DS_TableVerifyCount()
  * ----------------------------------------------------
  */
-int32 DS_TableVerifyCount(uint32 SequenceCount)
+bool DS_TableVerifyCount(uint32 SequenceCount)
 {
-    UT_GenStub_SetupReturnBuffer(DS_TableVerifyCount, int32);
+    UT_GenStub_SetupReturnBuffer(DS_TableVerifyCount, bool);
 
     UT_GenStub_AddParam(DS_TableVerifyCount, uint32, SequenceCount);
 
     UT_GenStub_Execute(DS_TableVerifyCount, Basic, NULL);
 
-    return UT_GenStub_GetReturnValue(DS_TableVerifyCount, int32);
+    return UT_GenStub_GetReturnValue(DS_TableVerifyCount, bool);
 }
 
 /*
@@ -239,9 +232,9 @@ CFE_Status_t DS_TableVerifyDestFile(const void *TableData)
  * Generated stub function for DS_TableVerifyDestFileEntry()
  * ----------------------------------------------------
  */
-int32 DS_TableVerifyDestFileEntry(DS_DestFileEntry_t *DestFileEntry, uint8 TableIndex, int32 ErrorCount)
+bool DS_TableVerifyDestFileEntry(DS_DestFileEntry_t *DestFileEntry, uint8 TableIndex, int32 ErrorCount)
 {
-    UT_GenStub_SetupReturnBuffer(DS_TableVerifyDestFileEntry, int32);
+    UT_GenStub_SetupReturnBuffer(DS_TableVerifyDestFileEntry, bool);
 
     UT_GenStub_AddParam(DS_TableVerifyDestFileEntry, DS_DestFileEntry_t *, DestFileEntry);
     UT_GenStub_AddParam(DS_TableVerifyDestFileEntry, uint8, TableIndex);
@@ -249,7 +242,7 @@ int32 DS_TableVerifyDestFileEntry(DS_DestFileEntry_t *DestFileEntry, uint8 Table
 
     UT_GenStub_Execute(DS_TableVerifyDestFileEntry, Basic, NULL);
 
-    return UT_GenStub_GetReturnValue(DS_TableVerifyDestFileEntry, int32);
+    return UT_GenStub_GetReturnValue(DS_TableVerifyDestFileEntry, bool);
 }
 
 /*
@@ -257,15 +250,15 @@ int32 DS_TableVerifyDestFileEntry(DS_DestFileEntry_t *DestFileEntry, uint8 Table
  * Generated stub function for DS_TableVerifyFileIndex()
  * ----------------------------------------------------
  */
-int32 DS_TableVerifyFileIndex(uint16 FileTableIndex)
+bool DS_TableVerifyFileIndex(uint16 FileTableIndex)
 {
-    UT_GenStub_SetupReturnBuffer(DS_TableVerifyFileIndex, int32);
+    UT_GenStub_SetupReturnBuffer(DS_TableVerifyFileIndex, bool);
 
     UT_GenStub_AddParam(DS_TableVerifyFileIndex, uint16, FileTableIndex);
 
     UT_GenStub_Execute(DS_TableVerifyFileIndex, Basic, NULL);
 
-    return UT_GenStub_GetReturnValue(DS_TableVerifyFileIndex, int32);
+    return UT_GenStub_GetReturnValue(DS_TableVerifyFileIndex, bool);
 }
 
 /*
@@ -289,9 +282,9 @@ CFE_Status_t DS_TableVerifyFilter(const void *TableData)
  * Generated stub function for DS_TableVerifyFilterEntry()
  * ----------------------------------------------------
  */
-int32 DS_TableVerifyFilterEntry(DS_PacketEntry_t *PacketEntry, int32 TableIndex, int32 ErrorCount)
+bool DS_TableVerifyFilterEntry(DS_PacketEntry_t *PacketEntry, int32 TableIndex, int32 ErrorCount)
 {
-    UT_GenStub_SetupReturnBuffer(DS_TableVerifyFilterEntry, int32);
+    UT_GenStub_SetupReturnBuffer(DS_TableVerifyFilterEntry, bool);
 
     UT_GenStub_AddParam(DS_TableVerifyFilterEntry, DS_PacketEntry_t *, PacketEntry);
     UT_GenStub_AddParam(DS_TableVerifyFilterEntry, int32, TableIndex);
@@ -299,7 +292,7 @@ int32 DS_TableVerifyFilterEntry(DS_PacketEntry_t *PacketEntry, int32 TableIndex,
 
     UT_GenStub_Execute(DS_TableVerifyFilterEntry, Basic, NULL);
 
-    return UT_GenStub_GetReturnValue(DS_TableVerifyFilterEntry, int32);
+    return UT_GenStub_GetReturnValue(DS_TableVerifyFilterEntry, bool);
 }
 
 /*
@@ -307,9 +300,9 @@ int32 DS_TableVerifyFilterEntry(DS_PacketEntry_t *PacketEntry, int32 TableIndex,
  * Generated stub function for DS_TableVerifyParms()
  * ----------------------------------------------------
  */
-int32 DS_TableVerifyParms(uint16 Algorithm_N, uint16 Algorithm_X, uint16 Algorithm_O)
+bool DS_TableVerifyParms(uint16 Algorithm_N, uint16 Algorithm_X, uint16 Algorithm_O)
 {
-    UT_GenStub_SetupReturnBuffer(DS_TableVerifyParms, int32);
+    UT_GenStub_SetupReturnBuffer(DS_TableVerifyParms, bool);
 
     UT_GenStub_AddParam(DS_TableVerifyParms, uint16, Algorithm_N);
     UT_GenStub_AddParam(DS_TableVerifyParms, uint16, Algorithm_X);
@@ -317,7 +310,7 @@ int32 DS_TableVerifyParms(uint16 Algorithm_N, uint16 Algorithm_X, uint16 Algorit
 
     UT_GenStub_Execute(DS_TableVerifyParms, Basic, NULL);
 
-    return UT_GenStub_GetReturnValue(DS_TableVerifyParms, int32);
+    return UT_GenStub_GetReturnValue(DS_TableVerifyParms, bool);
 }
 
 /*
@@ -325,15 +318,15 @@ int32 DS_TableVerifyParms(uint16 Algorithm_N, uint16 Algorithm_X, uint16 Algorit
  * Generated stub function for DS_TableVerifySize()
  * ----------------------------------------------------
  */
-int32 DS_TableVerifySize(uint32 MaxFileSize)
+bool DS_TableVerifySize(uint32 MaxFileSize)
 {
-    UT_GenStub_SetupReturnBuffer(DS_TableVerifySize, int32);
+    UT_GenStub_SetupReturnBuffer(DS_TableVerifySize, bool);
 
     UT_GenStub_AddParam(DS_TableVerifySize, uint32, MaxFileSize);
 
     UT_GenStub_Execute(DS_TableVerifySize, Basic, NULL);
 
-    return UT_GenStub_GetReturnValue(DS_TableVerifySize, int32);
+    return UT_GenStub_GetReturnValue(DS_TableVerifySize, bool);
 }
 
 /*
@@ -341,15 +334,15 @@ int32 DS_TableVerifySize(uint32 MaxFileSize)
  * Generated stub function for DS_TableVerifyState()
  * ----------------------------------------------------
  */
-int32 DS_TableVerifyState(uint16 EnableState)
+bool DS_TableVerifyState(uint16 EnableState)
 {
-    UT_GenStub_SetupReturnBuffer(DS_TableVerifyState, int32);
+    UT_GenStub_SetupReturnBuffer(DS_TableVerifyState, bool);
 
     UT_GenStub_AddParam(DS_TableVerifyState, uint16, EnableState);
 
     UT_GenStub_Execute(DS_TableVerifyState, Basic, NULL);
 
-    return UT_GenStub_GetReturnValue(DS_TableVerifyState, int32);
+    return UT_GenStub_GetReturnValue(DS_TableVerifyState, bool);
 }
 
 /*
@@ -357,13 +350,13 @@ int32 DS_TableVerifyState(uint16 EnableState)
  * Generated stub function for DS_TableVerifyType()
  * ----------------------------------------------------
  */
-int32 DS_TableVerifyType(uint16 TimeVsCount)
+bool DS_TableVerifyType(uint16 TimeVsCount)
 {
-    UT_GenStub_SetupReturnBuffer(DS_TableVerifyType, int32);
+    UT_GenStub_SetupReturnBuffer(DS_TableVerifyType, bool);
 
     UT_GenStub_AddParam(DS_TableVerifyType, uint16, TimeVsCount);
 
     UT_GenStub_Execute(DS_TableVerifyType, Basic, NULL);
 
-    return UT_GenStub_GetReturnValue(DS_TableVerifyType, int32);
+    return UT_GenStub_GetReturnValue(DS_TableVerifyType, bool);
 }

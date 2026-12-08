@@ -1,8 +1,7 @@
 /************************************************************************
- * NASA Docket No. GSC-18,917-1, and identified as “CFS Data Storage
- * (DS) application version 2.6.1”
+ * NASA Docket No. GSC-19,200-1, and identified as "cFS Draco"
  *
- * Copyright (c) 2021 United States Government as represented by the
+ * Copyright (c) 2023 United States Government as represented by the
  * Administrator of the National Aeronautics and Space Administration.
  * All Rights Reserved.
  *
@@ -94,8 +93,8 @@ char *stub_fgets(char *s, int n, stub_FILE *stream)
 stub_FILE *stub_fopen(const char *filename, const char *modes)
 {
     int32            Status;
-    stub_FILE *      retval;
-    static stub_FILE FOPEN_FP = {0};
+    stub_FILE       *retval;
+    static stub_FILE FOPEN_FP = { 0 };
 
     Status = UT_DEFAULT_IMPL(stub_fopen);
 
@@ -203,7 +202,7 @@ int stub_fprintf(stub_FILE *fp, const char *format, ...)
     return UT_DEFAULT_IMPL(stub_fprintf);
 }
 
-static stub_FILE LOCAL_FP[3] = {{10}, {11}, {12}};
+static stub_FILE LOCAL_FP[3] = { { 10 }, { 11 }, { 12 } };
 
 stub_FILE *stub_stdin  = &LOCAL_FP[0];
 stub_FILE *stub_stdout = &LOCAL_FP[1];

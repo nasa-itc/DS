@@ -1,8 +1,7 @@
 /************************************************************************
- * NASA Docket No. GSC-18,917-1, and identified as “CFS Data Storage
- * (DS) application version 2.6.1”
+ * NASA Docket No. GSC-19,200-1, and identified as "cFS Draco"
  *
- * Copyright (c) 2021 United States Government as represented by the
+ * Copyright (c) 2023 United States Government as represented by the
  * Administrator of the National Aeronautics and Space Administration.
  * All Rights Reserved.
  *
@@ -35,7 +34,7 @@
 #include "ds_app.h"
 #include "ds_file.h"
 #include "ds_table.h"
-#include "ds_events.h"
+#include "ds_eventids.h"
 
 #include <stdio.h>
 
@@ -53,15 +52,18 @@
 /* Apply common filter algorithm to Software Bus packet            */
 /*                                                                 */
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-int32 DS_IsPacketFiltered(CFE_MSG_Message_t *MessagePtr, uint16 FilterType, uint16 Algorithm_N, uint16 Algorithm_X,
-                         uint16 Algorithm_O)
+bool DS_IsPacketFiltered(CFE_MSG_Message_t *MessagePtr,
+                         uint16             FilterType,
+                         uint16             Algorithm_N,
+                         uint16             Algorithm_X,
+                         uint16             Algorithm_O)
 {
     /*
     ** Algorithm_N = the filter will pass this many packets
     ** Algorithm_X = out of every group of this many packets
     ** Algorithm_O = starting at this offset within the group
     */
-    int32                    PacketIsFiltered = false;
+    bool                    PacketIsFiltered = false;
     CFE_TIME_SysTime_t      PacketTime;
     uint16                  PacketValue;
     uint16                  Seconds;
@@ -188,8 +190,8 @@ void DS_FileStorePacket(CFE_SB_MsgId_t MessageID, const CFE_SB_Buffer_t *BufPtr)
 {
     DS_PacketEntry_t *PacketEntry  = NULL;
     DS_FilterParms_t *FilterParms  = NULL;
-    int32              PassedFilter = false;
-    int32              FilterResult = false;
+    bool              PassedFilter = false;
+    bool              FilterResult = false;
     int32             FilterIndex  = 0;
     int32             FileIndex    = 0;
     int32             i            = 0;
@@ -232,8 +234,10 @@ void DS_FileStorePacket(CFE_SB_MsgId_t MessageID, const CFE_SB_Buffer_t *BufPtr)
                     /*
                     ** Apply filter algorithm to the packet...
                     */
-                    FilterResult = DS_IsPacketFiltered((CFE_MSG_Message_t *)BufPtr, FilterParms->FilterType,
-                                                       FilterParms->Algorithm_N, FilterParms->Algorithm_X,
+                    FilterResult = DS_IsPacketFiltered((CFE_MSG_Message_t *)BufPtr,
+                                                       FilterParms->FilterType,
+                                                       FilterParms->Algorithm_N,
+                                                       FilterParms->Algorithm_X,
                                                        FilterParms->Algorithm_O);
                     if (FilterResult == false)
                     {
@@ -271,7 +275,7 @@ void DS_FileSetupWrite(int32 FileIndex, const CFE_SB_Buffer_t *BufPtr)
 {
     DS_DestFileEntry_t *DestFile     = &DS_AppData.DestFileTblPtr->File[FileIndex];
     DS_AppFileStatus_t *FileStatus   = &DS_AppData.FileStatus[FileIndex];
-    int32                OpenNewFile  = false;
+    bool                OpenNewFile  = false;
     size_t              PacketLength = 0;
 
     /*
@@ -356,7 +360,7 @@ void DS_FileWriteData(int32 FileIndex, const void *FileData, uint32 DataLength)
         */
         DS_AppData.FileWriteCounter++;
 
-        FileStatus->FileSize += DataLength;
+        FileStatus->FileSize   += DataLength;
         FileStatus->FileGrowth += DataLength;
     }
     else
@@ -401,7 +405,7 @@ void DS_FileWriteHeader(int32 FileIndex)
             */
             DS_AppData.FileWriteCounter++;
 
-            FileStatus->FileSize += sizeof(CFE_FS_Header_t);
+            FileStatus->FileSize   += sizeof(CFE_FS_Header_t);
             FileStatus->FileGrowth += sizeof(CFE_FS_Header_t);
 
             /*
@@ -424,7 +428,7 @@ void DS_FileWriteHeader(int32 FileIndex)
                 */
                 DS_AppData.FileWriteCounter++;
 
-                FileStatus->FileSize += sizeof(DS_FileHeader_t);
+                FileStatus->FileSize   += sizeof(DS_FileHeader_t);
                 FileStatus->FileGrowth += sizeof(DS_FileHeader_t);
             }
             else
@@ -459,9 +463,13 @@ void DS_FileWriteError(uint32 FileIndex, uint32 DataLength, int32 WriteResult)
     */
     DS_AppData.FileWriteErrCounter++;
 
-    CFE_EVS_SendEvent(DS_WRITE_FILE_ERR_EID, CFE_EVS_EventType_ERROR,
-                      "FILE WRITE error: result = %d, length = %d, dest = %d, name = '%s'", (int)WriteResult,
-                      (int)DataLength, (int)FileIndex, FileStatus->FileName);
+    CFE_EVS_SendEvent(DS_WRITE_FILE_ERR_EID,
+                      CFE_EVS_EventType_ERROR,
+                      "FILE WRITE error: result = %d, length = %d, dest = %d, name = '%s'",
+                      (int)WriteResult,
+                      (int)DataLength,
+                      (int)FileIndex,
+                      FileStatus->FileName);
 
     DS_FileCloseDest(FileIndex);
 
@@ -490,7 +498,9 @@ void DS_FileCreateDest(uint32 FileIndex)
         /*
         ** Success - create a new destination file...
         */
-        Result = OS_OpenCreate(&LocalFileHandle, FileStatus->FileName, OS_FILE_FLAG_CREATE | OS_FILE_FLAG_TRUNCATE,
+        Result = OS_OpenCreate(&LocalFileHandle,
+                               FileStatus->FileName,
+                               OS_FILE_FLAG_CREATE | OS_FILE_FLAG_TRUNCATE,
                                OS_READ_WRITE);
 
         if (Result != OS_SUCCESS)
@@ -500,8 +510,11 @@ void DS_FileCreateDest(uint32 FileIndex)
             */
             DS_AppData.FileWriteErrCounter++;
 
-            CFE_EVS_SendEvent(DS_CREATE_FILE_ERR_EID, CFE_EVS_EventType_ERROR,
-                              "FILE CREATE error: result = %d, dest = %d, name = '%s'", (int)Result, (int)FileIndex,
+            CFE_EVS_SendEvent(DS_CREATE_FILE_ERR_EID,
+                              CFE_EVS_EventType_ERROR,
+                              "FILE CREATE error: result = %d, dest = %d, name = '%s'",
+                              (int)Result,
+                              (int)FileIndex,
                               FileStatus->FileName);
 
             memset(FileStatus->FileName, 0, sizeof(FileStatus->FileName));
@@ -560,7 +573,7 @@ void DS_FileCreateName(uint32 FileIndex)
     char Sequence[DS_TOTAL_FNAME_BUFSIZE];
 
     /* Copy in path */
-    CFE_SB_MessageStringGet(Workname, DestFile->Pathname, NULL, sizeof(Workname), sizeof(DestFile->Pathname));
+    CFE_SB_MessageStringGet(Workname, DestFile->Pathname, NULL, sizeof(Workname) / 2, sizeof(DestFile->Pathname));
     TotalLength = strlen(Workname);
 
     if (TotalLength > 0)
@@ -573,7 +586,10 @@ void DS_FileCreateName(uint32 FileIndex)
         }
 
         /* Add base name */
-        CFE_SB_MessageStringGet(&Workname[TotalLength], DestFile->Basename, NULL, sizeof(Workname) - TotalLength,
+        CFE_SB_MessageStringGet(&Workname[TotalLength],
+                                DestFile->Basename,
+                                NULL,
+                                sizeof(Workname) - TotalLength,
                                 sizeof(DestFile->Basename));
         TotalLength = strlen(Workname);
 
@@ -595,7 +611,10 @@ void DS_FileCreateName(uint32 FileIndex)
             }
 
             /* Append the extension portion to the path/base+sequence portion */
-            CFE_SB_MessageStringGet(&Workname[TotalLength], DestFile->Extension, NULL, sizeof(Workname) - TotalLength,
+            CFE_SB_MessageStringGet(&Workname[TotalLength],
+                                    DestFile->Extension,
+                                    NULL,
+                                    sizeof(Workname) - TotalLength,
                                     sizeof(DestFile->Extension));
         }
 
@@ -608,17 +627,25 @@ void DS_FileCreateName(uint32 FileIndex)
         else
         {
             /* Error - send event and disable destination */
-            CFE_EVS_SendEvent(DS_FILE_NAME_ERR_EID, CFE_EVS_EventType_ERROR,
+            CFE_EVS_SendEvent(DS_FILE_NAME_ERR_EID,
+                              CFE_EVS_EventType_ERROR,
                               "FILE NAME error: dest = %d, path = '%s', base = '%s', seq = '%s', ext = '%s'",
-                              (int)FileIndex, DestFile->Pathname, DestFile->Basename, Sequence, DestFile->Extension);
+                              (int)FileIndex,
+                              DestFile->Pathname,
+                              DestFile->Basename,
+                              Sequence,
+                              DestFile->Extension);
             DS_AppData.FileStatus[FileIndex].FileState = DS_DISABLED;
         }
     }
     else
     {
         /* Send event and disable for invalid path */
-        CFE_EVS_SendEvent(DS_FILE_CREATE_EMPTY_PATH_ERR_EID, CFE_EVS_EventType_ERROR,
-                          "FILE NAME error: Path empty. dest = %d, path = '%s'", (int)FileIndex, DestFile->Pathname);
+        CFE_EVS_SendEvent(DS_FILE_CREATE_EMPTY_PATH_ERR_EID,
+                          CFE_EVS_EventType_ERROR,
+                          "FILE NAME error: Path empty. dest = %d, path = '%s'",
+                          (int)FileIndex,
+                          DestFile->Pathname);
         DS_AppData.FileStatus[FileIndex].FileState = DS_DISABLED;
     }
 }
@@ -803,7 +830,7 @@ void DS_FileCloseDest(int32 FileIndex)
     DS_AppFileStatus_t *FileStatus = &DS_AppData.FileStatus[FileIndex];
     int32               OS_result;
     int32               PathLength;
-    char *              FileName;
+    char               *FileName;
     char                PathName[DS_TOTAL_FNAME_BUFSIZE];
 
     /*
@@ -821,8 +848,11 @@ void DS_FileCloseDest(int32 FileIndex)
             /*
             ** Make sure directory name does not end with slash character...
             */
-            CFE_SB_MessageStringGet(PathName, DS_AppData.DestFileTblPtr->File[FileIndex].Movename, NULL,
-                                    sizeof(PathName), sizeof(DS_AppData.DestFileTblPtr->File[FileIndex].Movename));
+            CFE_SB_MessageStringGet(PathName,
+                                    DS_AppData.DestFileTblPtr->File[FileIndex].Movename,
+                                    NULL,
+                                    sizeof(PathName),
+                                    sizeof(DS_AppData.DestFileTblPtr->File[FileIndex].Movename));
             PathLength = strlen(PathName);
             if (PathName[PathLength - 1] == '/')
             {
@@ -857,9 +887,12 @@ void DS_FileCloseDest(int32 FileIndex)
                         /*
                         ** Error - send event but leave destination enabled...
                         */
-                        CFE_EVS_SendEvent(DS_MOVE_FILE_ERR_EID, CFE_EVS_EventType_ERROR,
-                                          "FILE MOVE error: src = '%s', tgt = '%s', result = %d", FileStatus->FileName,
-                                          PathName, (int)OS_result);
+                        CFE_EVS_SendEvent(DS_MOVE_FILE_ERR_EID,
+                                          CFE_EVS_EventType_ERROR,
+                                          "FILE MOVE error: src = '%s', tgt = '%s', result = %d",
+                                          FileStatus->FileName,
+                                          PathName,
+                                          (int)OS_result);
                     }
                 }
                 else
@@ -867,8 +900,11 @@ void DS_FileCloseDest(int32 FileIndex)
                     /*
                     ** Error - send event but leave destination enabled...
                     */
-                    CFE_EVS_SendEvent(DS_MOVE_FILE_ERR_EID, CFE_EVS_EventType_ERROR,
-                                      "FILE MOVE error: dir name = '%s', filename = '%s'", PathName, FileName);
+                    CFE_EVS_SendEvent(DS_MOVE_FILE_ERR_EID,
+                                      CFE_EVS_EventType_ERROR,
+                                      "FILE MOVE error: dir name = '%s', filename = '%s'",
+                                      PathName,
+                                      FileName);
                 }
             }
             else
@@ -876,8 +912,10 @@ void DS_FileCloseDest(int32 FileIndex)
                 /*
                 ** Error - send event but leave destination enabled...
                 */
-                CFE_EVS_SendEvent(DS_MOVE_FILE_ERR_EID, CFE_EVS_EventType_ERROR,
-                                  "FILE MOVE error: dir name = '%s', filename = 'NULL'", PathName);
+                CFE_EVS_SendEvent(DS_MOVE_FILE_ERR_EID,
+                                  CFE_EVS_EventType_ERROR,
+                                  "FILE MOVE error: dir name = '%s', filename = 'NULL'",
+                                  PathName);
             }
 
             /* Update the path name for reporting */
@@ -950,32 +988,32 @@ void DS_FileTestAge(uint32 ElapsedSeconds)
 
 void DS_FileTransmit(DS_AppFileStatus_t *FileStatus)
 {
-    DS_FileCompletePktBuf_t *PktBuf;
-    DS_FileInfo_t *          FileInfo;
+    CFE_SB_Buffer_t *PktBuf;
+    DS_FileInfo_t   *FileInfo;
 
     /*
     ** Get a Message block of memory and initialize it
     */
-    PktBuf = (DS_FileCompletePktBuf_t *)CFE_SB_AllocateMessageBuffer(sizeof(*PktBuf));
+    PktBuf = CFE_SB_AllocateMessageBuffer(sizeof(DS_FileCompletePkt_t));
 
     /*
     ** Process destination file info data...
     */
     if (PktBuf != NULL)
     {
-        CFE_MSG_Init(CFE_MSG_PTR(PktBuf->Pkt.TelemetryHeader), CFE_SB_ValueToMsgId(DS_COMP_TLM_MID), sizeof(*PktBuf));
+        CFE_MSG_Init(&PktBuf->Msg, CFE_SB_ValueToMsgId(DS_COMP_TLM_MID), sizeof(DS_FileCompletePkt_t));
 
-        FileInfo = &PktBuf->Pkt.Payload;
+        FileInfo = &((DS_FileCompletePkt_t *)PktBuf)->Payload;
 
         /*
         ** Set file age and size...
         */
-        FileInfo->FileAge  = FileStatus->FileAge;
-        FileInfo->FileSize = FileStatus->FileSize;
+        FileInfo->FileAge       = FileStatus->FileAge;
+        FileInfo->FileSize      = FileStatus->FileSize;
         /*
         ** Set file growth rate (computed when process last HK request)...
         */
-        FileInfo->FileRate = FileStatus->FileRate;
+        FileInfo->FileRate      = FileStatus->FileRate;
         /*
         ** Set current filename sequence count...
         */
@@ -983,20 +1021,21 @@ void DS_FileTransmit(DS_AppFileStatus_t *FileStatus)
         /*
         ** Set file enable/disable state...
         */
-        FileInfo->EnableState = FileStatus->FileState;
+        FileInfo->EnableState   = FileStatus->FileState;
         /*
         ** Set file closed state...
         */
-        FileInfo->OpenState = DS_CLOSED;
+        FileInfo->OpenState     = DS_CLOSED;
         /*
         ** Set current open filename...
         */
         snprintf(FileInfo->FileName, sizeof(FileInfo->FileName), "%s", FileStatus->FileName);
 
         /*
-        ** Timestamp and send file info telemetry...
+        ** send file info telemetry...
+        ** NOTE: Timestamping is automatically handled by SB/Msg modules
+        ** when "IsOrigination" is set to true.
         */
-        CFE_SB_TimeStampMsg(CFE_MSG_PTR(PktBuf->Pkt.TelemetryHeader));
-        CFE_SB_TransmitBuffer(&PktBuf->SBBuf, true);
+        CFE_SB_TransmitBuffer(PktBuf, true);
     }
 }
